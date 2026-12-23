@@ -1,0 +1,126 @@
+:root {
+  color: oklch(88.045166% .067699575 284.450945);
+}
+body {
+  max-width: none;
+  padding: 0 var(--rail) 0 0;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+}
+header, main { grid-area: 1 / 1 }
+header { justify-self: center; z-index: 1 }
+header span { color: var(--accent) }
+main {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  grid-template-columns: 1fr;
+  min-height: max(100svh, 42rem);
+  overflow: clip;
+}
+@property --turn {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+@keyframes orbit-turn { to { --turn: 360deg } }
+@media (prefers-reduced-motion: no-preference) {
+  .system { animation: orbit-turn 360s linear infinite }
+  .system:focus-within { animation-play-state: paused }
+}
+.system {
+  position: relative;
+  /* Positive Cartesian angles run counterclockwise, CSS y points down. */
+  --tilt: 30deg;
+  --a: 1.5;
+  --b: 1;
+  width: min(80%, max(32rem, 100svh - 10rem), 64rem);
+  aspect-ratio: var(--a) / var(--b);
+  transform: rotate(calc(-1 * var(--tilt)));
+  margin: auto;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #dad0ff77;
+  background: radial-gradient(ellipse, #743cc638, transparent 67%);
+}
+.system::before, .system::after {
+  content: '';
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  border: 1px dashed #dad0ff45;
+  pointer-events: none;
+}
+.system::after { inset: -3%; border: 1px solid #dad0ff22 }
+.star {
+  --size: clamp(3rem, min(5.4vw, 8svh), 5rem);
+  /* Intersect each moving clock ray with the unrotated ellipse. */
+  --angle: calc(var(--offset) + var(--turn) - 90deg + var(--tilt));
+  --x: calc(cos(var(--angle)) / var(--a));
+  --y: calc(sin(var(--angle)) / var(--b));
+  --distance: hypot(var(--x), var(--y));
+  --star: oklch(88.045166% .067699575 var(--h, var(--hue)));
+  position: absolute;
+  left: calc(50% + 50% * var(--x) / var(--distance));
+  top: calc(50% + 50% * var(--y) / var(--distance));
+  translate: -50% calc(-.5 * var(--size));
+  transform-origin: 50% calc(var(--size) / 2);
+  transform: rotate(var(--tilt));
+  width: min(12rem, 27vw);
+  padding: 0;
+  display: grid;
+  justify-items: center;
+  gap: .55rem;
+  text-align: center;
+  font-size: 1.125rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: #dad0ff80;
+  text-underline-offset: .32em;
+  text-shadow: 0 0 5px #1b0c30, 0 0 8px #1b0c30;
+}
+.star svg {
+  width: var(--size);
+  color: var(--star);
+  filter: drop-shadow(0 0 7px currentColor);
+}
+.star:first-child, .star:is(:hover,:focus-visible) { color: var(--star) }
+.star:is(:hover,:focus-visible) svg { scale: 1.12 }
+@media (max-height: 48rem) {
+  header span { font-size: 1.75rem }
+}
+/* Scale both axes together so short screens retain the same tilted orbit. */
+@media (max-width: 60rem), (max-height: 44rem) {
+  main { min-height: 100svh }
+  .system { width: min(77%, 100svh - 5rem) }
+  .star { width: 8rem; font-size: 1rem; --size: 2.6rem }
+  header span { font-size: 1.4rem }
+}
+@media (max-width: 40rem), (max-height: 32rem) {
+  .system { width: min(75%, 100svh - 3rem) }
+  .star { font-size: .835rem; --size: 1.75rem; gap: .25rem; width: 5rem }
+  header span { font-size: 1rem }
+}
+@media (max-width: 60rem), (max-height: 44rem) {
+  .star span {
+    /* Keep labels outside the upper and lower arcs. */
+    --vertical: cos(var(--offset) + var(--turn));
+    --above: clamp(0, sign(var(--vertical)), 1);
+    --gap: .3rem;
+    --spread: 1rem;
+    position: absolute;
+    top: calc(100% + var(--gap));
+    translate: 0 calc(-1 * var(--spread) * var(--vertical) - var(--above) * (100% + var(--size) + 2 * var(--gap)));
+  }
+}
+@media (max-width: 23rem), (max-height: 25rem) {
+  .star { --size: 1.5rem; width: 4.5rem; font-size: .8rem; line-height: 1.3 }
+  .star span { width: fit-content; text-wrap: balance }
+}
+@media (max-width: 23rem) {
+  .system { width: 78% }
+}
+@media (max-height: 32rem) {
+  .system { width: min(75%, 100svh - 5rem) }
+  .star span { --gap: .25rem; --spread: 0rem }
+}

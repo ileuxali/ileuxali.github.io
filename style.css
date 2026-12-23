@@ -1,0 +1,172 @@
+@font-face {
+  font-family: 'Noto Sans';
+  src: url('/noto-sans-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+* { box-sizing: border-box }
+:root {
+  color: #f5f4ff;
+  font: 100%/1.5 'Noto Sans', system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  --edge: #939bc45e;
+  --rail: 4.25rem;
+  /* Scale the assigned pastel once, after any hue adjustment. */
+  --text-scale: calc(.27 / .8804516577);
+}
+body {
+  --page-base: oklch(88.045166% 0.067699575 var(--hue));
+  --accent: var(--page-base);
+  --sky-hue: oklch(from var(--page-base) l c calc(h - 10));
+  background: oklch(from var(--sky-hue) 20% c h) url('/sky.svg');
+  max-width: 94rem;
+  margin: auto;
+  padding: 7svh calc(7vw + var(--rail)) 4rem 8vw;
+}
+/* Retain the original backdrop on the directory comparison. */
+body:where(:has(.directory)) { background-color: #090f22 }
+a, button { color: inherit; text-underline-offset: .23em }
+button { font: inherit; cursor: pointer; border: 0; background: none }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+header > * {
+  display: inline-block;
+  font-size: 2.1rem;
+  font-weight: 500;
+  letter-spacing: .025em;
+  text-decoration: none;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 27rem) minmax(0, 23rem);
+  justify-content: space-between;
+  gap: 6vw;
+  margin-top: 6svh;
+}
+.window {
+  align-self: start;
+  position: relative;
+  background: #101930ed;
+  border: 1px solid var(--edge);
+  padding: 1.6rem 2rem;
+}
+main .window::before {
+  content: '';
+  position: absolute;
+  inset: -1px auto auto -1px;
+  width: 3rem;
+  height: 1rem;
+  border-left: 1px solid var(--accent);
+  border-top: 1px solid var(--accent);
+}
+h1, h2, .handle {
+  font-size: .875rem;
+  font-weight: 600;
+  letter-spacing: .21em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+h1, h2 {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 0 0 1rem;
+}
+main :is(h1,h2)::after { content: ''; flex: 1; height: 1px; background: var(--edge) }
+ul { list-style: none; padding: 0; margin: 0 }
+li + li { border-top: 1px solid #939bc42e }
+li a {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1rem .25rem;
+  text-decoration: none;
+}
+li a:hover, li a:focus-visible, [aria-current] { background: #222c47; color: var(--accent) }
+strong, #menu a { text-decoration: underline; text-decoration-color: #939bc494; text-decoration-thickness: 1px }
+strong { font-size: 1.125rem; font-weight: 500 }
+small { display: block; font-size: .875rem; color: #bac4dd; margin-top: .25rem }
+.point {
+  flex: none;
+  width: .55rem;
+  aspect-ratio: 1;
+  margin: 0 .25rem;
+  color: oklch(88.045166% 0.067699575 var(--hue));
+  background: currentColor;
+  box-shadow: 0 0 12px currentColor;
+  transform: rotate(45deg);
+}
+.arrow { margin-left: auto; color: var(--accent); font-size: 1.35rem }
+.about { margin-top: max(13rem, 39svh - 6rem) }
+p { line-height: 1.8; margin: 1rem 0 0; color: #e3e7f6 }
+.handle, #menu {
+  position: fixed;
+  inset: 0 0 auto auto;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  --menu-shift: 10;
+  --menu-base: oklch(from var(--page-base) l c calc(h + var(--menu-shift)));
+  --step-l: .009;
+  --step-c: .006;
+  /* Outline at −1 P, then three steps richer to reach +2 P. */
+  --menu-outline: oklch(from var(--menu-base) calc(l + var(--step-l)) calc(c - var(--step-c)) h);
+  --menu-fill: oklch(from var(--menu-outline) calc(l - 3 * var(--step-l)) calc(c + 3 * var(--step-c)) h);
+  --menu-label: oklch(from var(--menu-base) l c calc(h - var(--menu-shift) * 5 / 6));
+  --menu-text: oklch(from var(--menu-label) calc(l * var(--text-scale)) c h);
+  --menu-highlight: oklch(from var(--menu-base) 94% c h);
+  color: var(--menu-text);
+  border-left: 1px solid var(--menu-outline);
+  background: var(--menu-fill);
+  outline-color: var(--menu-text);
+}
+.handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.65rem;
+  width: var(--rail);
+  padding: 0;
+  writing-mode: vertical-rl;
+  font-size: .75rem;
+}
+.handle::before, .handle::after {
+  content: '';
+  background: oklch(from var(--menu-text) l c h / 45%);
+  width: 1px;
+  flex: 1;
+}
+.handle:focus-visible { outline-offset: -4px }
+.handle:hover, #menu button:hover, #menu a:is(:hover, :focus-visible, [aria-current]) {
+  background: var(--menu-highlight);
+  color: var(--menu-text);
+}
+#menu h2 { color: inherit }
+#menu :focus-visible { outline-color: var(--menu-text) }
+#menu li + li { border-color: oklch(from var(--menu-text) l c h / 18%) }
+#menu {
+  width: min(23rem, 94vw);
+  padding: 3rem 1.75rem;
+  overflow-y: auto;
+}
+#menu::backdrop { background: oklch(from var(--menu-fill) l c h / 12%) }
+#menu button { margin-left: auto; font-size: 1.75rem; width: 44px; height: 44px }
+#menu a {
+  padding: 1.1rem .75rem;
+  text-decoration-color: oklch(from var(--menu-text) l c h / 58%);
+}
+@media (max-width: 58rem) {
+  :root { --rail: 3rem }
+  body { padding: 2rem calc(var(--rail) + 4vw) 3rem 4vw; max-width: 36rem }
+  main { grid-template-columns: 100%; gap: 1.5rem; margin-top: 2rem }
+  .about { margin-top: 0 }
+}
+@media (max-width: 32rem) {
+  header > * { font-size: 1.8rem }
+  .window, #menu { padding: 1.2rem 1rem }
+  li a { gap: .75rem; padding-block: .85rem }
+  strong { font-size: 1rem }
+  small { font-size: .8125rem }
+  .arrow { display: none }
+}
