@@ -24,6 +24,17 @@ body {
   margin: auto;
   padding: 7svh calc(7vw + var(--rail)) 4rem 8vw;
 }
+/* Solid pastel backgrounds for the six destinations. */
+.destination {
+  --accent: oklch(from var(--page-base) calc(l * var(--text-scale)) c h);
+  --edge: var(--page-base);
+  color: var(--accent);
+  background: oklch(from var(--sky-hue) 97% .017 h);
+}
+.destination main .window { background: transparent }
+.destination main p, .destination main strong { color: inherit; text-decoration-color: currentColor }
+.destination main li + li { border-color: var(--edge) }
+.destination main li a:is(:hover, :focus-visible) { background: var(--page-base) }
 /* Retain the original backdrop on the directory comparison. */
 body:where(:has(.directory)) { background-color: #090f22 }
 a, button { color: inherit; text-underline-offset: .23em }
@@ -169,4 +180,36 @@ p { line-height: 1.8; margin: 1rem 0 0; color: #e3e7f6 }
   strong { font-size: 1rem }
   small { font-size: .8125rem }
   .arrow { display: none }
+}
+
+/* Creative work and its two nested indexes share the same reading surface. */
+.creative-index {
+  grid-column: 1 / -1;
+  width: min(100%, 43rem);
+  min-width: 0;
+}
+.creative-index .parent { display: inline-block; padding-block: .65rem }
+.creative-index h1 {
+  font-size: clamp(1.45rem, 5.6vw, 3rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: none;
+  letter-spacing: -.035em;
+  margin: .5rem 0 2rem;
+}
+.creative-index h1::after { display: none }
+.creative-index ul { border-block: 1px solid var(--edge) }
+.creative-index li a { padding: 1.2rem .75rem }
+.creative-index strong { display: block; font-size: 1.25rem; font-weight: 600 }
+.creative-index small { color: inherit; font-size: 1rem }
+.creative-index [lang="ja"] { display: block; margin-top: .35rem }
+.creative-index img {
+  width: 34%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: 30% 40%;
+}
+@media (max-width: 36rem) {
+  .creative-index li a { flex-wrap: wrap }
+  .creative-index img { width: 100% }
 }

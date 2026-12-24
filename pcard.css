@@ -5,14 +5,29 @@
   font-display: swap;
 }
 
+html { overflow: hidden }
+
+/* The opening and comic share one landscape frame, even with rotation locked. */
 body {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100dvmax;
+  height: 100dvmin;
+  overflow: hidden;
   margin: 0;
   color: #f5f4ff;
   background: #090f22;
   font: 100%/1.5 'Noto Sans', system-ui, sans-serif;
 }
+@media (orientation: portrait) {
+  body {
+    transform-origin: top left;
+    transform: translateX(100dvw) rotate(90deg);
+  }
+}
 .opening {
-  position: fixed;
+  position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -27,16 +42,11 @@ body {
 }
 .comic {
   display: none;
-  position: fixed;
+  position: absolute;
   inset: 0;
   background: linear-gradient(70deg, #a6cdb6, #cec5f0);
 }
 .comic.visible { display: block }
-.tall { display: none }
-@media (orientation: portrait) {
-  .wide { display: none }
-  .tall { display: block }
-}
 .panel {
   position: absolute;
   container-type: size;
@@ -50,10 +60,10 @@ body {
   height: 100%;
   fill: none;
   stroke: #101018;
-  stroke-width: clamp(1.5px, .24vw, 3px);
+  stroke-width: clamp(1.5px, .24dvmax, 3px);
   stroke-linejoin: round;
 }
-.corner, .edge { filter: grayscale(1) }
+.edge, .corner { background: #22283d }
 
 .photo img, .party img {
   inset: 0;
@@ -98,12 +108,6 @@ body {
   top: 39%;
   transform: translate(-48%, -42%);
 }
-@media (orientation: portrait) {
-  .corner img { left: 31%; top: 56% }
-  .broadcast img { object-position: 79% center }
-  .reflection img { object-position: 53% center }
-  .audience img { object-position: 71% center }
-}
 .identity {
   position: absolute;
   inset: 0;
@@ -118,23 +122,20 @@ body {
   color: white;
   text-align: center;
   white-space: nowrap;
-  font-size: min(1.38vw, 2.55dvh);
+  font-size: min(1.38dvmax, 2.55dvmin);
   font-weight: 650;
   line-height: 1.45;
   text-shadow: 0 1px 4px #090f22;
 }
 .producer strong { font-size: 1.72em; line-height: 1.35 }
-@media (orientation: portrait) {
-  .producer { font-size: min(2.85vw, 2.3dvh); top: 42%; left: 58.4% }
-}
 /* Keep both lines below the diagonal of the bottom-left panel. */
 h1 {
   position: absolute;
-  left: 3vw;
-  bottom: 3vmin;
+  left: 3dvmax;
+  bottom: 3dvmin;
   margin: 0;
   text-align: left;
-  font-size: min(5.4vw, 7dvh, 4rem);
+  font-size: min(5.4dvmax, 7dvmin, 4rem);
   line-height: 1.13;
   font-weight: 750;
   letter-spacing: -.025em;
@@ -147,8 +148,8 @@ h1 {
   top: 20%;
   left: 2.55%;
   writing-mode: vertical-rl;
-  transform: translate(-50%, -50%) rotate(calc(180deg + atan2(61 * 100vw / 1264, 450 * 100dvh / 700)));
-  font-size: min(2.4vw, 2.6dvh, 1.125rem);
+  transform: translate(-50%, -50%) rotate(calc(180deg + atan2(61 * 100dvmax / 1264, 450 * 100dvmin / 700)));
+  font-size: min(2.4dvmax, 2.6dvmin, 1.125rem);
   font-weight: 650;
   letter-spacing: .04em;
   white-space: nowrap;
@@ -156,13 +157,6 @@ h1 {
   text-shadow: 0 1px 4px #090f22, 0 0 6px #090f22;
 }
 .website::before { content: ''; position: absolute; inset: 0 -8px }
-@media (orientation: portrait) {
-  .website {
-    left: 4.7%;
-    font-size: min(4vw, 1.125rem);
-    transform: translate(-50%, -50%) rotate(calc(180deg + atan2(44 * 100vw / 1264, 466 * 100dvh / 700)));
-  }
-}
 a {
   color: inherit;
   text-underline-offset: .23em;
